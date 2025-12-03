@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<title>재태국한인회 로그인</title>
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+
+<style>
+:root { --bg:#0f172a; --accent:#06b6d4; }
+
+body {
+  margin:0; 
+  font-family: system-ui,Segoe UI,Roboto;
+  background: linear-gradient(135deg, var(--bg), #06384a);
+  height:100vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+
+.card {
+  width: 360px;
+  background:#fff;
+  padding:30px;
+  border-radius:16px;
+  box-shadow:0 10px 30px rgba(0,0,0,.35);
+  animation: fadein .35s ease-out;
+}
+
+@keyframes fadein {
+  from { opacity:0; transform: translateY(12px); }
+  to   { opacity:1; transform: translateY(0); }
+}
+
+h1 {
+  font-size:22px;
+  margin:0 0 18px;
+  color:#0f172a;
+}
+
+label {
+  display:block;
+  margin-top:12px;
+  color:#475569;
+  font-size:14px;
+}
+
+input {
+  width:100%;
+  padding:12px;
+  margin-top:6px;
+  border-radius:8px;
+  border:1px solid #e2e8f0;
+  font-size:15px;
+}
+
+button {
+  width:100%;
+  padding:12px;
+  margin-top:18px;
+  border-radius:8px;
+  border:none;
+  background:var(--accent);
+  color:#022;
+  font-weight:700;
+  font-size:16px;
+  cursor:pointer;
+}
+
+button:hover {
+  filter:brightness(.95);
+}
+
+#err {
+  color:#c02626;
+  margin-top:12px;
+  min-height:20px;
+  font-size:14px;
+  text-align:center;
+}
+</style>
+
+</head>
+<body>
+
+<div class="card">
+  <h1>재태국한인회 로그인</h1>
+
+  <label>아이디
+    <input id="userid" autocomplete="username">
+  </label>
+
+  <label>비밀번호
+    <input id="pw" type="password" autocomplete="current-password">
+  </label>
+
+  <button id="btnLogin">로그인</button>
+  <div id="err"></div>
+</div>
+
+
+<script>
+const err = document.getElementById('err');
+
+document.getElementById('btnLogin').addEventListener('click', () => {
+  err.textContent = '';
+  const userid = document.getElementById('userid').value.trim();
+  const password = document.getElementById('pw').value.trim();
+
+  if(!userid || !password){
+    err.textContent = '아이디와 비밀번호를 입력하세요.';
+    return;
+  }
+
+  const payload = JSON.stringify({ userid, password });
+
+  // FileMaker로 파라미터 보내기
+  if (window.FileMaker && typeof window.FileMaker.PerformScript === "function") {
+      window.FileMaker.PerformScript("WebLogin", payload);
+  } else {
+      // 웹브라우저에서 테스트할 경우
+      err.textContent = 'FileMaker 연결을 찾을 수 없습니다.';
+      console.log("Would call FileMaker.PerformScript →", payload);
+  }
+});
+</script>
+
+</body>
+</html>
